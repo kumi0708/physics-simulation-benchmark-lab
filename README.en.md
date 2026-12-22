@@ -20,7 +20,7 @@ Click a picture to open that scene.
 
 <table>
 <tr>
-<td width="50%"><a href="https://kumi0708.github.io/physics-simulation-benchmark-lab/?lang=en#implosion"><img src="docs/images/scene-implosion.webp" width="100%" alt="Implosion"></a><br><b>Implosion</b><br>About 1,000 breakable bonds hold the frame together, and charges cut it from the lower floors. The collapse is not scripted: bonds snap when their load exceeds their strength. The dust is a grid fluid.</td>
+<td width="50%"><a href="https://kumi0708.github.io/physics-simulation-benchmark-lab/?lang=en#implosion"><img src="docs/images/scene-implosion.webp" width="100%" alt="Implosion"></a><br><b>Implosion</b><br>About 1,200 breakable bonds hold the frame together, and charges cut it from the lower floors. The collapse is not scripted: bonds snap when their load exceeds their strength. The dust is a grid fluid.</td>
 <td width="50%"><a href="https://kumi0708.github.io/physics-simulation-benchmark-lab/?lang=en#tower"><img src="docs/images/scene-tower.webp" width="100%" alt="Solver split"></a><br><b>Solver split: wrecking balls</b><br>Two identical buildings, two ways of solving. The left one is solved naively once per frame, the right one with eight TGS substeps. The left sags under its own weight before the ball arrives.</td>
 </tr>
 <tr>

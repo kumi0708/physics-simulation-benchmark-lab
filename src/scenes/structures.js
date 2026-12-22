@@ -7,7 +7,7 @@ const DUSK = { sun: [-0.62, 0.55, 0.55], sunColor: [2.7, 2.05, 1.45], sky: [0.36
 
 export const implosion = {
   id: 'implosion', ja: 'ビルの爆破解体', en: 'Implosion', view: { x0: -16, x1: 16, y0: -1.4, y1: 17.5 }, seed: 11,
-  dja: '1階から順に柱を発破すると、12階建てのビルが自重で崩れます。粉塵は格子流体で、瓦礫と空気が互いに影響します。',
+  dja: '1階から順に柱を発破すると、12階建てのビルが自重で崩れます。粉塵は格子流体で、落ちる瓦礫にかき回されます。',
   den: 'Charges cut the columns floor by floor and a 12-storey frame collapses under its own weight. The dust is a grid fluid pushed around by the falling debris.',
   tech: ['bond', 'smoke', 'sdf'], env: { ...DUSK, shaft: 0.42, dust: [0.80, 0.68, 0.55], exposure: 0.95, gas: { weight: 1.1, curl: 7, wind: [0.5, 0], fade: [0.9975, 0.96, 0.99] } }, fx: { dust: 0.42, hitDust: 1.3 },
   build(sim) {

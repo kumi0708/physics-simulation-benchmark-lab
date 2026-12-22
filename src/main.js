@@ -18,6 +18,7 @@ const t = (k) => T[lang][k];
 let R; try { R = new Renderer($('gl')); } catch (e) { $('error').hidden = false; $('error').textContent = e.message; throw e; }
 const hud = $('hud').getContext('2d'), graph = $('graph').getContext('2d'), history = new Float32Array(110);
 let sim, scene, tool = 'grab', paused = false, speed = 1, acc = 0, last = 0, fps = 60, dirty = true;
+let autoCut = false; // 布シーンで自動的に「切る」へ替えたか。離れるときに「つかむ」へ戻す
 let slow = 0, autoQuality = store.get('quality') === null;
 let quality = +(store.get('quality') ?? (matchMedia('(pointer:coarse)').matches ? 0 : 1)); const QS = [0.55, 1, 1.6];
 
@@ -35,12 +36,12 @@ function load(id, push = true) {
   if (push && !capture) history_('#' + scene.id);
 }
 const history_ = (h) => window.history.replaceState(null, '', h);
-function restart() { sim = new Sim(scene); $('gravity').value = 9.8; $('gravityOut').textContent = '9.8'; if (R.t.vel) R.clearSmoke(); $('labels').replaceChildren(...sim.labels.map((l) => { const d = document.createElement('div'); d.className = `label ${l.tone}`; l.el = d; return d; })); acc = 0; dirty = true; if (scene.id === 'cloth' && tool === 'grab') setTool('cut'); }
+function restart() { sim = new Sim(scene); $('gravity').value = 9.8; $('gravityOut').textContent = '9.8'; if (R.t.vel) R.clearSmoke(); $('labels').replaceChildren(...sim.labels.map((l) => { const d = document.createElement('div'); d.className = `label ${l.tone}`; l.el = d; return d; })); acc = 0; dirty = true; if (scene.id === 'cloth') { if (tool === 'grab') { setTool('cut'); autoCut = true; } } else if (autoCut) { setTool('grab'); autoCut = false; } }
 function caption() { $('title').textContent = scene[lang]; $('desc').textContent = lang === 'ja' ? scene.dja : scene.den; document.title = `${scene[lang]} | ${t('title')}`; }
 
 // ---------------------------------------------------------------- UI
 const TOOLS = ['grab', 'ball', 'blast', 'cut'];
-function setTool(k) { tool = k; $('gl').classList.toggle('aim', k !== 'grab'); document.querySelectorAll('#tools [role=radio]').forEach((b) => b.setAttribute('aria-checked', b.dataset.k === k)); }
+function setTool(k) { tool = k; autoCut = false; $('gl').classList.toggle('aim', k !== 'grab'); document.querySelectorAll('#tools [role=radio]').forEach((b) => b.setAttribute('aria-checked', b.dataset.k === k)); }
 function buildUi() {
   document.documentElement.lang = lang; document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t); }); $('lang').textContent = t('lang'); $('panelToggle').textContent = t('panel');
   const btn = (k, f, role) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t(k); b.dataset.k = k; if (role) b.setAttribute('role', role); b.onclick = f; return b; };

@@ -20,7 +20,7 @@ WebGL2が動くPCかスマートフォンで開いてください。インスト
 
 <table>
 <tr>
-<td width="50%"><a href="https://kumi0708.github.io/physics-simulation-benchmark-lab/#implosion"><img src="docs/images/scene-implosion.webp" width="100%" alt="ビルの爆破解体"></a><br><b>ビルの爆破解体</b><br>柱と梁を約1,000か所の「壊れる結合」でつなぎ、下の階から発破します。崩れ方は決め打ちせず、荷重が強度を超えた結合から切れていきます。粉塵は格子流体です。</td>
+<td width="50%"><a href="https://kumi0708.github.io/physics-simulation-benchmark-lab/#implosion"><img src="docs/images/scene-implosion.webp" width="100%" alt="ビルの爆破解体"></a><br><b>ビルの爆破解体</b><br>柱と梁を約1,200か所の「壊れる結合」でつなぎ、下の階から発破します。崩れ方は決め打ちせず、荷重が強度を超えた結合から切れていきます。粉塵は格子流体です。</td>
 <td width="50%"><a href="https://kumi0708.github.io/physics-simulation-benchmark-lab/#tower"><img src="docs/images/scene-tower.webp" width="100%" alt="ソルバー比較"></a><br><b>ソルバー比較：鉄球とビル</b><br>左右のビルは同じもので、解き方だけが違います。左は1フレームに1回解く素朴な方法、右は8回に刻むTGSです。左は鉄球が当たる前に自重で沈みます。</td>
 </tr>
 <tr>
